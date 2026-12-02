@@ -12,8 +12,7 @@ WORD_BANK = (
     "BEAR", "CODE", "FROG", "LAKE", "LOOP", "MOON", "RAIN", "STAR", "WOLF",
     "CLOUD", "COMET", "LEMON", "OCEAN", "ORBIT", "RIVER", "TIGER", "ZEBRA",
 )
-cell_numbers = []
-column_indexs = []
+
 
 def generate_puzzle(n, seed=None):
     """Return (grid, hidden_words) for an n by n puzzle, with n at least 3.
@@ -62,6 +61,9 @@ def generate_puzzle(n, seed=None):
     return grid, hidden_words
 
 
+cell_numbers = []
+cell_letters = []
+
 def show_grid(grid, *, show=True):
     """Draw the numbered board and return its Matplotlib figure.
 
@@ -91,6 +93,8 @@ def show_grid(grid, *, show=True):
             number = row_index * n + col_index + 1
             
             cell_numbers.append(number)
+        
+            cell_letters.append(grid)
 #             cell_letters.append(grid[0][1])
 #             cell_letters.append(grid[1][3])
 #             cell_letters.append(grid[4][])
@@ -108,7 +112,7 @@ def show_grid(grid, *, show=True):
     
     if show:
         plt.show()
-        print(f"{type(grid)} {grid[0][1]} {grid[1][3]} {grid[4][4]} : {cell_numbers[0]} {cell_numbers[7]} {cell_numbers[24]}")
+        print(f"{grid[0][1]} {grid[1][3]} {grid[4][4]} : {cell_numbers[0]} {cell_numbers[7]} {cell_numbers[24]}")
 
 #         print(cell_numbers)
         
