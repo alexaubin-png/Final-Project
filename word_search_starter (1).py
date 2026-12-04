@@ -61,9 +61,6 @@ def generate_puzzle(n, seed=None):
     return grid, hidden_words
 
 
-cell_numbers = []
-cell_letters = []
-
 def show_grid(grid, *, show=True):
     """Draw the numbered board and return its Matplotlib figure.
 
@@ -84,20 +81,17 @@ def show_grid(grid, *, show=True):
     number_size = min(11, cell_points * 0.20)
     
     
+
+    
     for row_index, row in enumerate(grid):
+        
         for col_index, letter in enumerate(row):
             ax.add_patch(Rectangle((col_index + 0.035, row_index + 0.035),
                                    0.93, 0.93, facecolor="white",
                                    edgecolor="#c3d3df", linewidth=1))
             x = col_index + 0.5
             number = row_index * n + col_index + 1
-            
-            cell_numbers.append(number)
-        
-            cell_letters.append(grid)
-#             cell_letters.append(grid[0][1])
-#             cell_letters.append(grid[1][3])
-#             cell_letters.append(grid[4][])
+    
             ax.text(x, row_index + 0.40, letter, ha="center", va="center",
                     fontsize=letter_size, weight="bold", color="#142237")
             ax.text(x, row_index + 0.75, str(number), ha="center", va="center",
@@ -112,16 +106,35 @@ def show_grid(grid, *, show=True):
     
     if show:
         plt.show()
-        print(f"{grid[0][1]} {grid[1][3]} {grid[4][4]} : {cell_numbers[0]} {cell_numbers[7]} {cell_numbers[24]}")
-
-#         print(cell_numbers)
+#         print(cell_letters)
+#         print(f"{grid[0][1]} {grid[1][3]} {grid[4][4]} : {cell_numbers[0]} {cell_numbers[7]} {cell_numbers[24]}")
         
     return figure
 
+entered_numbers = []
+
+def join_word():
+    n = len(grid)
+    #  Implement a try except to account for possible errors
+    user_input = input("Enter comma seperated cell numbers: ").split(",")
+    for x in user_input:
+        x = int(x)
+        entered_numbers.append(x)
     
+    
+    row =  n
+#     col =
+    
+    letter = grid[row]
+    print(letter)
+        
+    print(entered_numbers)
+    
+
 if __name__ == "__main__":
     grid, hidden_words = generate_puzzle(5)
-    show_grid(grid)
+    show_grid(grid, show=False).savefig("word_search_grid.png", dpi=150)
+    join_word()
   
 #     show_grid(grid, show=False).savefig("word_search_grid.png", dpi=150)
     # To keep the board visible while typing guesses in the terminal,
